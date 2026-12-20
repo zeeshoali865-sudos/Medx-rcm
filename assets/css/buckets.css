@@ -1,0 +1,317 @@
+.wb-metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.wb-metric {
+    padding: 23px;
+    border: 1px solid #26364a;
+    background: #131f30;
+    border-radius: 15px;
+}
+
+.wb-metric span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 13px;
+}
+
+.wb-metric strong {
+    color: #2dd4bf;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.wb-metric .wb-small-value {
+    font-size: 19px;
+}
+
+.wb-bucket-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wb-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.ws-bucket-card small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.wb-selected {
+    border-color: #2dd4bf !important;
+    box-shadow:
+        0 0 0 2px rgba(45,212,191,.08);
+}
+
+.wb-filter-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 24px;
+}
+
+.wb-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.wb-toolbar .ws-tag {
+    margin-right: auto;
+}
+
+.wb-secondary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 17px;
+    min-height: 44px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #0b1220;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.wb-secondary:hover {
+    border-color: #2dd4bf;
+    color: #2dd4bf;
+}
+
+.wb-table {
+    min-width: 1550px;
+}
+
+.wb-table td {
+    vertical-align: top;
+    line-height: 1.6;
+}
+
+.wb-table small {
+    display: block;
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.wb-table tbody tr:hover {
+    background: rgba(45,212,191,.035);
+}
+
+.wb-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #2dd4bf;
+    cursor: pointer;
+}
+
+.wb-table .wb-green {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+.wb-table .wb-amber {
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+.wb-assignment-form {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.wb-full {
+    grid-column: 1 / -1;
+}
+
+.wb-notice {
+    padding: 17px;
+    border: 1px solid #28534e;
+    background: rgba(45,212,191,.06);
+    border-radius: 10px;
+    color: #99f6e4;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.wb-success {
+    padding: 16px;
+    border: 1px solid #166534;
+    background: rgba(34,197,94,.08);
+    border-radius: 10px;
+    color: #86efac;
+}
+
+.wb-timeline {
+    position: relative;
+    padding-left: 15px;
+}
+
+.wb-event {
+    position: relative;
+    border-left: 1px solid #334155;
+    padding: 0 0 25px 25px;
+}
+
+.wb-event-dot {
+    position: absolute;
+    left: -6px;
+    top: 20px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #2dd4bf;
+    box-shadow: 0 0 12px #2dd4bf55;
+}
+
+.wb-event-body {
+    padding: 20px;
+    border: 1px solid #26364a;
+    border-radius: 12px;
+    background: #0b1220;
+}
+
+.wb-event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.wb-event-body strong {
+    color: #2dd4bf;
+    font-size: 14px;
+}
+
+.wb-event-body p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.wb-event-body small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+@media (max-width: 650px) {
+
+    .wb-assignment-form {
+        grid-template-columns: 1fr;
+    }
+
+    .wb-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 8mm;
+    }
+
+    body,
+    .medx-main-content,
+    .medx-main-wrapper,
+    .medx-layout {
+        background: white !important;
+        color: black !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    aside,
+    header,
+    nav,
+    .medx-sidebar,
+    .medx-topbar,
+    .ws-hero,
+    .wb-metrics,
+    .wb-toolbar,
+    .wb-filter-grid,
+    .ws-workspace > section:not(#worklist),
+    button,
+    input[type="checkbox"] {
+        display: none !important;
+    }
+
+    #worklist {
+        background: white !important;
+        border: 0 !important;
+        padding: 0 !important;
+    }
+
+    .ws-table-wrap {
+        overflow: visible !important;
+    }
+
+    .wb-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 8px !important;
+    }
+
+    .wb-table th,
+    .wb-table td {
+        color: black !important;
+        background: white !important;
+        padding: 5px !important;
+        border: 1px solid #ccc !important;
+    }
+
+    .wb-table tr {
+        break-inside: avoid;
+    }
+
+    .wb-table a,
+    .wb-table small,
+    .ws-tag,
+    .ws-heading h2,
+    .ws-heading p {
+        color: black !important;
+    }
+
+    .ws-tag {
+        background: transparent !important;
+        border: 0 !important;
+        padding: 0 !important;
+        font-size: 8px !important;
+        white-space: normal !important;
+    }
+
+    .wb-table small {
+        font-size: 7px !important;
+    }
+
+    .wb-table th:last-child,
+    .wb-table td:last-child {
+        display: none;
+    }
+}

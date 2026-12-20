@@ -1,0 +1,230 @@
+/* MEDX SOFT - Document Management */
+
+.dm-hero-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dm-status-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dm-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dm-green {
+    color: #4ade80;
+    background: #22c55e15;
+    border: 1px solid #22c55e30;
+}
+
+.dm-amber {
+    color: #fbbf24;
+    background: #f59e0b15;
+    border: 1px solid #f59e0b30;
+}
+
+.dm-red {
+    color: #f87171;
+    background: #ef444415;
+    border: 1px solid #ef444430;
+}
+
+.dm-blue {
+    color: #93c5fd;
+    background: #3b82f615;
+    border: 1px solid #3b82f630;
+}
+
+.dm-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.dm-heading h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: #f1f5f9;
+}
+
+.dm-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.dm-heading > svg {
+    color: #2dd4bf;
+    width: 23px;
+    height: 23px;
+}
+
+.dm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.dm-actions form {
+    margin: 0;
+}
+
+.dm-verify {
+    color: #4ade80;
+    background: #22c55e12;
+    border-color: #22c55e40;
+}
+
+.dm-verify:hover {
+    background: #22c55e25;
+    border-color: #4ade80;
+}
+
+.dm-reject {
+    color: #f87171;
+    background: #ef444412;
+    border-color: #ef444440;
+}
+
+.dm-reject:hover {
+    background: #ef444425;
+    border-color: #f87171;
+}
+
+.dm-archive {
+    color: #fbbf24;
+    background: #f59e0b12;
+    border-color: #f59e0b40;
+}
+
+.dm-archive:hover {
+    background: #f59e0b25;
+    border-color: #fbbf24;
+}
+
+.dm-success {
+    padding: 15px 18px;
+    border-radius: 10px;
+    color: #86efac;
+    background: #22c55e12;
+    border: 1px solid #22c55e40;
+    font-size: 13px;
+}
+
+.dm-metrics {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+    gap: 16px;
+}
+
+.dm-metric {
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dm-metric > svg {
+    width: 25px;
+    height: 25px;
+    color: #2dd4bf;
+}
+
+.dm-metric small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.dm-metric strong {
+    color: #f1f5f9;
+    font-size: 23px;
+    font-weight: 650;
+}
+
+.dm-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #26364a;
+    border-radius: 10px;
+}
+
+.dm-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.dm-table th {
+    padding: 15px;
+    background: #0f1a2a;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dm-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #26364a;
+    color: #e2e8f0;
+    font-size: 12px;
+}
+
+.dm-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dm-table tbody tr:hover {
+    background: #ffffff04;
+}
+
+.dm-empty {
+    padding: 35px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+
+    .doc-hero {
+        flex-wrap: wrap;
+    }
+
+    .dm-status-group {
+        width: 100%;
+    }
+
+    .dm-actions {
+        align-items: stretch;
+    }
+
+    .dm-actions form,
+    .dm-actions > a {
+        flex: 1 1 150px;
+    }
+
+    .dm-actions form button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,348 @@
+.ws-workspace {
+    --ws-bg: #0b1220;
+    --ws-card: #131f30;
+    --ws-border: #26364a;
+    --ws-accent: #2dd4bf;
+    --ws-text: #f1f5f9;
+    --ws-muted: #94a3b8;
+
+    color: var(--ws-text);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.ws-workspace * {
+    box-sizing: border-box;
+}
+
+.ws-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 35px;
+    border: 1px solid #24534f;
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at top right,
+            #164e4a 0,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #131f30,
+            #0b1220
+        );
+}
+
+.ws-eyebrow {
+    color: var(--ws-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.ws-hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 750;
+    color: #f8fafc;
+    margin: 0 0 10px;
+}
+
+.ws-hero p {
+    color: var(--ws-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.ws-panel {
+    padding: 25px;
+    border: 1px solid var(--ws-border);
+    border-radius: 17px;
+    background: var(--ws-card);
+}
+
+.ws-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.ws-heading h2 {
+    font-size: 20px;
+    font-weight: 650;
+    margin: 0;
+    color: var(--ws-text);
+}
+
+.ws-heading p {
+    color: var(--ws-muted);
+    font-size: 13px;
+    margin: 7px 0 0;
+}
+
+.ws-search-form {
+    display: grid;
+    grid-template-columns:
+        minmax(170px, 230px)
+        minmax(200px, 1fr)
+        auto;
+    align-items: end;
+    gap: 15px;
+}
+
+.ws-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ws-field label {
+    color: var(--ws-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ws-field input,
+.ws-field select,
+.ws-field textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--ws-border);
+    border-radius: 9px;
+    background: var(--ws-bg);
+    color: var(--ws-text);
+    font-size: 14px;
+    outline: none;
+    color-scheme: dark;
+}
+
+.ws-field input:focus,
+.ws-field select:focus,
+.ws-field textarea:focus {
+    border-color: var(--ws-accent);
+    box-shadow:
+        0 0 0 3px rgba(45, 212, 191, .1);
+}
+
+.ws-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 19px;
+    border: none;
+    border-radius: 9px;
+    background: var(--ws-accent);
+    color: #042f2e;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.ws-button:hover {
+    background: #5eead4;
+    transform: translateY(-1px);
+    color: #042f2e;
+}
+
+.ws-hint {
+    color: var(--ws-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 16px;
+}
+
+.ws-tag {
+    display: inline-flex;
+    padding: 6px 11px;
+    border: 1px solid rgba(45,212,191,.2);
+    border-radius: 20px;
+    color: var(--ws-accent);
+    background: rgba(45,212,191,.07);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ws-patient {
+    border: 1px solid var(--ws-border);
+    background: var(--ws-bg);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.ws-patient-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.ws-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #164e4a;
+    color: #5eead4;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.ws-patient-name {
+    flex: 1;
+    min-width: 150px;
+}
+
+.ws-patient-name h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    color: var(--ws-text);
+}
+
+.ws-patient-name span {
+    color: var(--ws-muted);
+    font-size: 12px;
+}
+
+.ws-details {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    padding: 20px 0;
+}
+
+.ws-details small {
+    display: block;
+    font-size: 11px;
+    color: var(--ws-muted);
+    margin-bottom: 7px;
+}
+
+.ws-details strong {
+    font-size: 13px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.ws-table-wrap {
+    overflow-x: auto;
+}
+
+.ws-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.ws-table th {
+    padding: 13px;
+    color: var(--ws-muted);
+    background: #131f30;
+    white-space: nowrap;
+}
+
+.ws-table td {
+    padding: 14px 13px;
+    border-bottom: 1px solid var(--ws-border);
+    color: var(--ws-text);
+}
+
+.ws-link {
+    color: var(--ws-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ws-link:hover {
+    text-decoration: underline;
+}
+
+.ws-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: var(--ws-muted);
+}
+
+.ws-empty h3 {
+    color: var(--ws-text);
+}
+
+.ws-error {
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #7f1d1d;
+    border-radius: 10px;
+    background: rgba(239,68,68,.1);
+    color: #fca5a5;
+}
+
+.ws-bucket-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+}
+
+.ws-bucket-card {
+    padding: 20px;
+    border: 1px solid var(--ws-border);
+    border-radius: 13px;
+    background: var(--ws-bg);
+    text-decoration: none;
+    color: var(--ws-text);
+    transition: .2s ease;
+}
+
+.ws-bucket-card:hover {
+    border-color: var(--ws-accent);
+    transform: translateY(-3px);
+}
+
+.ws-bucket-count {
+    font-size: 30px;
+    font-weight: 750;
+    margin: 12px 0;
+}
+
+@media (max-width: 1000px) {
+
+    .ws-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ws-details {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+
+    .ws-panel,
+    .ws-hero {
+        padding: 18px;
+    }
+
+    .ws-details {
+        grid-template-columns: 1fr;
+    }
+
+    .ws-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

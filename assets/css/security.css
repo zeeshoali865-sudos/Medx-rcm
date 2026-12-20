@@ -1,0 +1,511 @@
+/* MEDX SOFT - Security & System Administration */
+
+.sec-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px;
+    margin-bottom: 24px;
+    border: 1px solid #26364a;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        #131f30,
+        #123238,
+        #131f30
+    );
+}
+
+.sec-eyebrow {
+    color: #2dd4bf;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sec-hero h1 {
+    color: #f1f5f9;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.sec-hero p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.sec-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.sec-stat {
+    padding: 24px;
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 16px;
+    transition: .2s;
+}
+
+.sec-stat:hover {
+    transform: translateY(-3px);
+    border-color: #2dd4bf;
+}
+
+.sec-stat > svg {
+    color: #2dd4bf;
+    width: 29px;
+    height: 29px;
+}
+
+.sec-stat span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.sec-stat h2 {
+    color: #f1f5f9;
+    font-size: 27px;
+    margin: 0;
+}
+
+.sec-panel {
+    min-width: 0;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 16px;
+}
+
+.sec-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f1f5f9;
+    font-size: 18px;
+    margin: 0 0 20px;
+}
+
+.sec-panel h2 svg {
+    color: #2dd4bf;
+    width: 20px;
+    height: 20px;
+}
+
+.sec-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.sec-heading h2 {
+    margin: 0;
+}
+
+.sec-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.sec-filters input,
+.sec-filters select {
+    min-width: 0;
+    width: 100%;
+    background: #0b1220;
+    color: #f1f5f9;
+    border: 1px solid #26364a;
+    border-radius: 9px;
+    padding: 12px;
+    outline: none;
+}
+
+.sec-filters input:focus,
+.sec-filters select:focus {
+    border-color: #2dd4bf;
+}
+
+.sec-teal {
+    color: #2dd4bf;
+}
+
+.sec-muted {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sec-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    margin: 20px 0;
+    background: rgba(45, 212, 191, .05);
+    border: 1px solid rgba(45, 212, 191, .2);
+    border-radius: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sec-notice svg {
+    color: #2dd4bf;
+    flex-shrink: 0;
+}
+
+.sec-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.sec-menu-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid #26364a;
+    border-radius: 16px;
+    background: #131f30;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.sec-menu-card:hover {
+    border-color: #2dd4bf;
+    transform: translateY(-4px);
+}
+
+.sec-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2dd4bf;
+    background: rgba(45, 212, 191, .1);
+    border-radius: 12px;
+}
+
+.sec-menu-card h3 {
+    color: #f1f5f9;
+    font-size: 16px;
+    margin: 18px 0 10px;
+}
+
+.sec-menu-card p {
+    flex: 1;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sec-menu-card > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2dd4bf;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.sec-menu-card > span svg {
+    width: 15px;
+    height: 15px;
+}
+
+.sec-environment {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #2dd4bf;
+    background: rgba(45, 212, 191, .08);
+    border: 1px solid rgba(45, 212, 191, .2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+}
+
+.sec-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sec-details > div {
+    padding: 18px;
+    background: #0b1220;
+    border: 1px solid #26364a;
+    border-radius: 10px;
+}
+
+.sec-details span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.sec-details strong {
+    color: #f1f5f9;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.sec-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.sec-form-grid input[readonly] {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.sec-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.sec-control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.sec-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0b1220;
+    border: 1px solid #26364a;
+    padding: 16px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    color: #94a3b8;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.sec-control svg {
+    flex-shrink: 0;
+    color: #2dd4bf;
+    width: 19px;
+    height: 19px;
+}
+
+.sec-control strong {
+    flex: 1;
+    min-width: 0;
+    color: #f1f5f9;
+    font-size: 12px;
+}
+
+.sec-control input[type="checkbox"] {
+    accent-color: #0d9488;
+    width: 17px;
+    height: 17px;
+}
+
+.sec-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.sec-status.success {
+    background: rgba(45, 212, 191, .1);
+    color: #2dd4bf;
+}
+
+.sec-status.info {
+    background: rgba(96, 165, 250, .1);
+    color: #60a5fa;
+}
+
+.sec-status.warning {
+    background: rgba(251, 191, 36, .1);
+    color: #fbbf24;
+}
+
+.sec-status.critical {
+    background: rgba(248, 113, 113, .1);
+    color: #f87171;
+}
+
+.sec-profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.sec-profile h2 {
+    margin-bottom: 10px;
+}
+
+.sec-profile p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.sec-avatar {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 22px;
+    background: #134e4a;
+    color: #5eead4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.sec-password-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+.sec-field {
+    margin-bottom: 20px;
+}
+
+.sec-strength {
+    height: 6px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #26364a;
+}
+
+.sec-strength > div {
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    transition: .25s;
+}
+
+.sec-notification {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #0b1220;
+    border: 1px solid #26364a;
+    border-radius: 13px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.sec-notification.unread {
+    border-left: 3px solid #2dd4bf;
+}
+
+.sec-notification-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.sec-notification-body strong {
+    color: #f1f5f9;
+    font-size: 14px;
+}
+
+.sec-notification-body p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.sec-notification-body .sec-actions {
+    margin-top: 16px;
+}
+
+.sec-empty {
+    text-align: center;
+    padding: 45px 20px;
+    color: #94a3b8;
+}
+
+.sec-empty svg {
+    color: #2dd4bf;
+    width: 42px;
+    height: 42px;
+}
+
+.sec-empty h3 {
+    color: #f1f5f9;
+}
+
+@media (max-width: 1100px) {
+
+    .sec-menu-grid,
+    .sec-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sec-password-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .sec-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .sec-hero h1 {
+        font-size: 24px;
+    }
+
+    .sec-menu-grid,
+    .sec-stats,
+    .sec-details,
+    .sec-form-grid,
+    .sec-control-grid,
+    .sec-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .sec-panel {
+        padding: 16px;
+    }
+
+    .sec-notification {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .sec-notification .sec-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .sec-heading {
+        align-items: flex-start;
+    }
+}

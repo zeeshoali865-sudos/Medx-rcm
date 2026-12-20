@@ -1,0 +1,137 @@
+/* MEDX SOFT - Patient Notes */
+
+.pn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pn-card {
+    background: #0f1a2a;
+    border: 1px solid #26364a;
+    border-left: 4px solid #2dd4bf;
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color .2s;
+}
+
+.pn-card:hover {
+    border-color: #2dd4bf;
+}
+
+.pn-important {
+    border-left-color: #fbbf24;
+}
+
+.pn-urgent {
+    border-left-color: #f87171;
+}
+
+.pn-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pn-card-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f1f5f9;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.pn-card-header h3 svg {
+    width: 17px;
+    height: 17px;
+    color: #fbbf24;
+}
+
+.pn-type {
+    color: #2dd4bf;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pn-priority {
+    background: #2dd4bf15;
+    color: #2dd4bf;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pn-important .pn-priority {
+    background: #fbbf2415;
+    color: #fbbf24;
+}
+
+.pn-urgent .pn-priority {
+    background: #f8717115;
+    color: #f87171;
+}
+
+.pn-content {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+.pn-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #26364a;
+}
+
+.pn-footer span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.pn-footer svg {
+    width: 15px;
+    height: 15px;
+}
+
+.pn-pin-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pn-pin-option input {
+    accent-color: #2dd4bf;
+    width: 17px;
+    height: 17px;
+}
+
+.pn-pin-option svg {
+    width: 16px;
+    color: #fbbf24;
+}
+
+@media (max-width: 600px) {
+    .pn-card {
+        padding: 14px;
+    }
+
+    .pn-card-header {
+        flex-wrap: wrap;
+    }
+}

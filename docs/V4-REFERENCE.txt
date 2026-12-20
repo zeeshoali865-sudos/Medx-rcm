@@ -1,0 +1,76 @@
+MEDX SOFT — MEDX RCM 4.0 ENTERPRISE EDITION
+FINAL ACADEMIC / SYNTHETIC-DATA RELEASE
+US-focused billing; this is NOT certified or production-ready health IT.
+
+QUICK INSTALLATION (existing local XAMPP project — no command prompt needed)
+1. Stop Apache, but leave MySQL running for backup. In phpMyAdmin export the
+   existing medx_rcm database, including schema/data. Preserve that backup privately.
+   Also back up C:\xampp\htdocs\medx-rcm and all existing external documents.
+2. Move the old web folder OUTSIDE htdocs. Extract this archive into C:\xampp\htdocs
+   such that C:\xampp\htdocs\medx-rcm\index.php exists. Do not create a nested
+   medx-rcm\medx-rcm folder. Preserve any local MEDX_* environment configuration.
+   Do not place any backup zip, SQL, credentials, or private documents in htdocs.
+3. Start MySQL and Apache. Database name remains medx_rcm.
+   IF v3.0 was already installed successfully, NO v4 migration is required.
+   IF v2.0 is NOT installed, select medx_rcm in phpMyAdmin and import
+   database/upgrade-v2.sql. Then IF v3.0 is NOT installed, import
+   database/upgrade-v3.sql. Do not reimport migrations unnecessarily because
+   they restore default role grants; preserve deliberate custom permissions.
+   Stop on an SQL error. No full baseline database is bundled and these
+   migrations are not a fresh installation for an empty database.
+4. Open http://localhost/medx-rcm/ and sign in with your EXISTING admin account.
+   No new employee accounts, passwords, or patient data are seeded automatically.
+   Press Ctrl+F5 to refresh cached styles and scripts.
+5. The new default Enterprise Workspace opens. Select an assigned practice
+   and Apply. Work queue cards lead to a practice-scoped, permission-checked
+   record list of up to 50 per page; open individual records or their modules.
+   Revenue Dashboard remains available in the Workspace section of the sidebar.
+   Use Find module or Ctrl+K (Cmd+K on Mac) to search your accessible routes.
+6. System Settings > System Health lists required database tables, local
+   assets, required PHP extensions, private storage, HTTPS and DB credential
+   checks. These indicate the detected environment only, not certification.
+7. Patient register > open patient account > Patient Journey consolidates
+   record counts and links to authorized care/billing modules for that patient.
+8. Patient portal is at http://localhost/medx-rcm/portal/index.php.
+   It remains localhost-only, with separate patient credentials.
+   A staff admin must first issue credentials from Portal Accounts.
+   See docs/V3-REFERENCE.txt for all workflow and access tests.
+
+LOCAL CONFIGURATION
+XAMPP on Windows: default database medx_rcm, localhost, root with empty password
+is accepted only from localhost/127.0.0.1 on the machine. Existing dedicated
+credentials can be set in the environment. Use localhost, not LAN IP.
+Default private document folder:
+  C:\xampp\medx-private\patient-documents
+If using a different existing folder, keep it and set MEDX_DOCUMENT_PATH to its
+exact location. Do not relocate stored files into the web root. No actual patient
+data is included. Local icon library is included with attribution.
+For actual hosted deployment, see docs/DEPLOYMENT.md. Use synthetic data ONLY.
+
+V4 SMOKE TEST — complete these before your submission (MANUAL REQUIRED)
+[ ] Admin login and logout work. Old revenue dashboard still opens.
+[ ] Dashboard shows only permitted work queues. Count equals scoped queue total.
+[ ] Apply another assigned practice; cards and queue rows reflect that practice.
+[ ] Try unauthorized practice_id in queue URL as a restricted staff user: 403 expected.
+[ ] Try unauthorized queue key and direct clinical/finance routes: access denied.
+[ ] Try another practice's patient ID in Patient Journey: no record returned.
+[ ] Front Desk sees appointment workflow but not restricted finance/clinical modules.
+[ ] Clinical Provider sees authorized chart/orders workflow.
+[ ] AR staff sees assigned practice claims, AR and authorized search.
+[ ] My open tasks shows only tasks assigned to that logged-in account.
+[ ] Search module directory and Ctrl+K by module name, empty search, Escape.
+[ ] At 375px and 1280px test sidebar, keyboard navigation, tables and module launcher.
+[ ] Disconnect internet; sidebar icons still display (local library).
+[ ] Existing practice/provider/patient/insurance/coding/payment/claims/AR/docs routes work.
+[ ] Checkout and charge linkage test from docs/V3-REFERENCE.txt.
+[ ] Portal patient A cannot see patient B or another patient's statement.
+[ ] All integration workflows correctly label local simulation and never send externally.
+[ ] Direct URL to /config/database.php or /database/upgrade-v3.sql returns 403.
+[ ] Private document directory is outside web root; preview/download access is scoped.
+[ ] Export database backup and test restore on an isolated test copy.
+
+V4 source has not undergone full PHP/MySQL or browser end-to-end execution in
+the build workspace. Run the above tests against your XAMPP before submission.
+No real clinical/financial signatures, live claims, live eRx, live lab connection,
+actual video, real-time payer verification, population risk scoring, or external
+registry reporting. No actual patient data; no production regulatory certification.

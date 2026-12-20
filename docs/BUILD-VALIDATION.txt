@@ -1,0 +1,18 @@
+MEDX Enterprise v4.5 — build validation
+Static review and package verification (2026-12-20):
+- 215 PHP files: lexical balance check, zero findings. Not PHP interpreter lint.
+- 424 literal PHP include checks: no missing targets.
+- 84 unique literal PHP route references: no missing targets.
+- 48 unique asset references: no missing targets.
+- 14 JavaScript files: syntax checks passed; enterprise search test passed.
+- 103 table definitions including upgrade ledger: no divergent duplicates found.
+- 149 literal SQL INSERT column lists and 2,726 alias-qualified column lookups:
+  no unknown columns detected by the static checks.
+- Migration manifest: six ordered stages, 34 fixed additive statements.
+- Provider access: 16 explicit allowed route targets confirmed present.
+- ZIP integrity and contents compared to the release source.
+Limitations: PHP CLI and MySQL are unavailable in the build environment.
+The PHP test files supplied in tests/ were not executed. Static checks cannot
+replace PHP interpreter lint, live database and browser workflow checks, or
+security testing. Local XAMPP and hosted runtime have not been accessed.
+Follow INSTALL-AND-TEST.txt before hosting a synthetic-data demonstration.

@@ -1,0 +1,77 @@
+MEDX ENTERPRISE 4.1 / PATIENT PORTAL 2.0
+Existing MEDX Enterprise v4.0 installation required. Synthetic-data demonstration only.
+
+INSTALL (NO COMMANDS)
+1. Export medx_rcm using phpMyAdmin (SQL format), and back up the existing
+   C:\xampp\htdocs\medx-rcm folder plus private document storage.
+2. Stop Apache, move the old source directory OUTSIDE htdocs,
+   extract this release so C:\xampp\htdocs\medx-rcm\index.php exists.
+   Do NOT put the outer ZIP folder in htdocs or create duplicate nesting.
+   Preserve any local environment configuration and private document location.
+3. Start Apache/MySQL. In phpMyAdmin select medx_rcm, click Import,
+   choose C:\xampp\htdocs\medx-rcm\database\upgrade-portal-v2.sql.
+   This explicitly targets medx_rcm. Requires the previously installed V2/V3
+   migrations (16 tables). No destructive statements. It adds 3 tables and 2
+   permission definitions, plus default grants for selected existing roles.
+   Do not reimport older upgrades if your V4 is already working. If the current
+   database is incomplete, use the corrected combined enterprise upgrade file
+   supplied previously first. Stop if any error appears.
+4. Existing staff credentials still work. Logout/login and Ctrl+F5.
+   Patient Portal and staff portal have separate logins.
+   Staff: http://localhost/medx-rcm/
+   Patient: http://localhost/medx-rcm/portal/index.php
+5. Staff menu -> Patient Portal -> Patient Booking Slots. Select active
+   practice and provider, choose actual available future time and duration,
+   then Publish slot. Publish at least two nonoverlapping slots.
+   Publish only availability that you are authorized to offer.
+6. Staff menu -> Patient Portal -> Portal Accounts. Choose synthetic patient,
+   issue/reset credentials if necessary. Existing portal accounts also work.
+   Patient must change temporary password on first login.
+7. Patient signs in and opens Appointments; chooses available slot and
+   confirms booking. The appointment appears in existing staff schedule
+   immediately. Reschedule to another published future slot or cancel.
+   Linked encounters/virtual coordination must be handled by staff.
+   Slot selection is scoped to the patient's actual assigned practice.
+8. Staff -> Patient Record Releases. Select practice, patient, record type.
+   Review the content (for a document, review actual file via Documents).
+   Confirm release checkbox. Patient sees only approved eligible source
+   version. Changed/revoked/ineligible records automatically disappear.
+9. Patient can view released medication history, insurance on file (masked
+   member ID), released statement snapshots, requests & replies, notification
+   activity, printable patient ID card and profile. Insurance cards can be
+   released as verified documents. Refills, pre-check-in, contact/insurance
+   corrections, feedback, family-access inquiry, consent requests are routed
+   to the existing administrative inbox; none auto-authorizes clinical action.
+10. Do not use actual patient records. Portal stays restricted to localhost.
+   No real video, payment, SMS/email, pharmacy transmission, family proxy
+   access, live payer verification or QR validation. Print card via browser.
+   No formal clinical, financial or privacy certification.
+
+ACCEPTANCE CHECKLIST (XAMPP)
+[ ] System Health shows the new 3 tables. Existing RCM modules open as before.
+[ ] Admin sees Patient Booking Slots and Patient Record Releases.
+[ ] Publish two future slots; duplicate or overlapping publication rejected.
+[ ] Login as synthetic patient A; choose slot and book; confirm status in
+    existing staff schedule. Patient B cannot book the same overlapping slot.
+[ ] Attempt staff booking overlapping patient slot: server rejects. Try stale
+    patient reschedule/cancel after the staff has moved the appointment: reject.
+[ ] Reschedule A to a different published slot, then cancel with reason.
+    Original/new slots are shown again only if still open, future, no conflict.
+[ ] Do not permit changes to checked-in, completed, past or linked encounters/
+    virtual coordination. A cannot use B's appointment ID in POST.
+[ ] Close a published slot: unavailable to portal, existing booking unaffected.
+[ ] Patient A record draft hidden; finalized note remains hidden until explicitly
+    released. Staff checks correct patient, approves selected exact version.
+[ ] Release eligible order, allergy, history, intake and verified document.
+    Patient A sees only approved releases; B cannot see or download A's records.
+[ ] Change source (or mark entered in error/archived); old release disappears.
+    Revoke release; record and direct download inaccessible immediately.
+[ ] Medication refill and administrative requests receive staff replies;
+    actual prescriptions, payments and family access not automatically issued.
+[ ] Verify reset/disable revokes session, CSRF protected actions reject bad tokens.
+[ ] Check mobile navigation, keyboard focus, printable card and offline styling.
+[ ] Staff portal data access scoped by assigned practice and relevant permissions.
+[ ] Restore backup on a separate test environment before production.
+
+Source-level checks only in build environment: no PHP/MySQL or full browser
+runtime available. Complete checklist before use. Main v4 code preserved.

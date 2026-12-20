@@ -1,0 +1,337 @@
+/* MEDX SOFT - Insurance Card Center */
+
+.ic-policy-heading,
+.ic-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.ic-policy-heading small,
+.ic-card-heading small {
+    color: #2dd4bf;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.ic-policy-heading h2,
+.ic-card-heading h2 {
+    margin: 7px 0;
+    color: #f1f5f9;
+    font-size: 20px;
+}
+
+.ic-policy-heading p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.ic-policy-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(170px, 1fr)
+    );
+    gap: 12px;
+}
+
+.ic-policy-item {
+    background: #0f1a2a;
+    border: 1px solid #26364a;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.ic-policy-item small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.ic-policy-item strong {
+    color: #e2e8f0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.ic-card-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: 20px;
+}
+
+.ic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ic-card-heading {
+    margin-bottom: 0;
+}
+
+.ic-image-preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 250px;
+    padding: 20px;
+    background: #080f1c;
+    border: 1px solid #26364a;
+    border-radius: 12px;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.ic-image-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: transform .2s;
+}
+
+.ic-image-preview:hover img {
+    transform: scale(1.025);
+}
+
+.ic-expand {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #131f30;
+    border: 1px solid #334155;
+    color: #2dd4bf;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.ic-placeholder,
+.ic-empty {
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 25px;
+}
+
+.ic-placeholder {
+    background: #0f1a2a;
+    border: 2px dashed #334155;
+    border-radius: 12px;
+}
+
+.ic-placeholder > svg,
+.ic-empty > svg {
+    width: 55px;
+    height: 55px;
+    color: #64748b;
+}
+
+.ic-placeholder h3,
+.ic-empty h3 {
+    color: #e2e8f0;
+    font-size: 16px;
+    margin: 0;
+}
+
+.ic-placeholder p,
+.ic-empty p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.ic-file-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.ic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ic-actions .doc-btn {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.ic-replace {
+    color: #2dd4bf;
+    background: #2dd4bf10;
+    border-color: #2dd4bf40;
+}
+
+.ic-warning {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #f59e0b40;
+    background: #f59e0b10;
+}
+
+.ic-warning > svg {
+    color: #fbbf24;
+    width: 25px;
+    height: 25px;
+}
+
+.ic-warning strong {
+    color: #fbbf24;
+    font-size: 13px;
+}
+
+.ic-warning p {
+    color: #d6b879;
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+/* Full-screen insurance card viewer */
+
+.ic-viewer {
+    position: fixed;
+    inset: 0;
+    width: min(1100px, 96vw);
+    height: 90vh;
+    max-width: 96vw;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    background: #0b1220;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.ic-viewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.ic-viewer::backdrop {
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(5px);
+}
+
+.ic-viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    background: #131f30;
+    border-bottom: 1px solid #26364a;
+}
+
+.ic-viewer-header small {
+    color: #2dd4bf;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.ic-viewer-header h3 {
+    margin: 6px 0 0;
+    font-size: 17px;
+}
+
+.ic-viewer-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 30px;
+    background: #080f1c;
+}
+
+.ic-viewer-body img {
+    display: block;
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+    transform-origin: center;
+    transition: transform .15s;
+    border-radius: 8px;
+}
+
+.ic-viewer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: #131f30;
+    border-top: 1px solid #26364a;
+}
+
+.ic-viewer-toolbar span {
+    min-width: 55px;
+    text-align: center;
+    color: #2dd4bf;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ic-viewer svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 850px) {
+
+    .ic-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ic-viewer-body {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .ic-policy-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ic-policy-item {
+        padding: 12px;
+    }
+
+    .ic-card-heading h2 {
+        font-size: 17px;
+    }
+
+    .ic-viewer-toolbar .doc-btn {
+        padding: 9px;
+    }
+}

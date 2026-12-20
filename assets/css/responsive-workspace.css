@@ -1,0 +1,55 @@
+/* Keep the application shell constrained to the available viewport. */
+html { box-sizing: border-box; }
+.medx-app-body .medx-layout { width:100%; min-width:0; max-width:100%; }
+.medx-app-body .medx-main-wrapper { width:calc(100% - var(--medx-sidebar-width)); max-width:100%; min-width:0; }
+.medx-app-body .medx-main-content { width:100%; min-width:0; max-width:1920px; align-self:center; padding:clamp(12px,2vw,26px); }
+.medx-app-body .medx-topbar { width:100%; min-width:0; max-width:100%; }
+.medx-topbar-left { flex:1 1 0; min-width:0; }
+.medx-topbar-right { flex:0 0 auto; }
+.medx-page-heading { flex:1 1 auto; min-width:0; }
+.medx-layout.sidebar-collapsed .medx-main-wrapper { width:100%; margin-left:0; }
+.medx-main-content .clw-page, .medx-main-content .pa-workspace { width:100%; max-width:100%; min-width:0; container-type:inline-size; }
+.clw-page > *, .pa-workspace > *, .clw-panel > *, .pa-panel > * { min-width:0; max-width:100%; }
+.clw-page .clw-financial { grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); }
+.clw-page .clw-quick-actions { grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)); }
+.clw-page .clw-tabs, .pa-workspace .pa-tabs { flex-wrap:wrap; overflow:visible; }
+.clw-page .clw-tabs a, .pa-workspace .pa-tab { white-space:normal; padding:9px 10px; }
+.clw-page .clw-fields { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+.clw-page .clw-metric, .pa-workspace .pa-metric, .pa-workspace .pa-financial-card { min-width:0; overflow-wrap:anywhere; }
+.pa-workspace .pa-metrics, .pa-workspace .pa-financial-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); }
+.pa-workspace .pa-card-grid, .pa-workspace .pa-detail-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+.pa-workspace .pa-hero, .pa-workspace .pa-hero-main, .pa-workspace .pa-hero-actions, .pa-workspace .pa-panel-heading, .pa-workspace .pa-insurance-heading, .clw-page .clw-panel-heading { flex-wrap:wrap; min-width:0; }
+.pa-workspace .pa-card-placeholder { min-width:0; }
+.clw-page .clw-table-wrap, .pa-workspace .pa-table-wrap { max-width:100%; min-width:0; overflow-x:auto; }
+.clw-page .clw-frame { display:block; width:100%; max-width:100%; min-width:0; border:0; }
+.pa-workspace img, .pa-workspace input, .pa-workspace select, .clw-page input, .clw-page select { max-width:100%; }
+@container (max-width:760px) { .pa-workspace .pa-overview-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:1200px) { .medx-app-body .medx-clock { display:none!important; } }
+@media(max-width:900px) { .medx-app-body .medx-main-wrapper { width:100%; margin-left:0; } .medx-app-body .medx-sidebar { max-width:85vw; } }
+@media(max-width:600px) { .medx-app-body .medx-topbar { padding:10px; gap:8px; } .medx-app-body .medx-topbar-right { gap:8px; } .medx-app-body .medx-profile-info { display:none; } }
+html.medx-embedded .medx-app-body .medx-main-wrapper { width:100%!important; margin:0!important; }
+html.medx-embedded .medx-app-body .medx-main-content { width:100%!important; max-width:100%!important; }
+html.medx-embedded .medx-app-body .medx-topbar, html.medx-embedded .medx-app-body .medx-sidebar { display:none!important; }
+
+/* Final shell constraints: legacy module styles must not expand the shell. */
+.medx-app-body { width:100%; min-width:0; margin:0; }
+.medx-app-body .medx-layout { display:block; }
+.medx-app-body .medx-main-wrapper { display:flex; flex-direction:column; min-width:0; width:auto; max-width:none; margin-left:var(--medx-sidebar-width); }
+.medx-app-body .medx-main-content { align-self:stretch; margin:0 auto; width:100%; min-width:0; }
+.medx-app-body .medx-main-content > * { min-width:0; max-width:100%; }
+.medx-app-body .medx-topbar { flex-wrap:wrap; }
+.medx-app-body .medx-topbar-left { flex:1 1 180px; }
+.medx-app-body .medx-topbar-right { flex:0 1 auto; }
+.medx-page-heading { overflow-wrap:anywhere; }
+.clw-patient > *, .pa-hero-main > *, .pa-insurance-card > * { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.pa-workspace .pa-insurance-card { min-width:0; max-width:100%; }
+.medx-main-content [class$="table-wrap"], .medx-main-content [class$="table-container"], .hf-paper-container { min-width:0; max-width:100%; overflow-x:auto; }
+.medx-main-content .cw-layout { min-width:0; grid-template-columns:minmax(0,230px) minmax(0,1fr); }
+.medx-main-content .cw-main { min-width:0; }
+.medx-main-content iframe { max-width:100%; min-width:0; }
+.medx-app-body .medx-layout.sidebar-collapsed .medx-main-wrapper { margin-left:0; width:auto; }
+@media(max-width:1000px) { .medx-app-body .medx-main-wrapper { margin-left:0; width:auto; } .medx-app-body .medx-sidebar { transform:translateX(-100%); } .medx-layout.mobile-sidebar-open .medx-sidebar { transform:translateX(0); } .medx-layout.mobile-sidebar-open .medx-sidebar-overlay { display:block; position:fixed; inset:0; background:#0009; z-index:1100; } }
+@media(max-width:760px) { .medx-main-content .cw-layout { grid-template-columns:minmax(0,1fr); } .pa-workspace .pa-detail-grid,.pa-workspace .pa-card-grid { grid-template-columns:minmax(0,1fr); } }
+html.medx-embedded .medx-app-body .medx-main-wrapper { margin:0!important; width:100%!important; }
+html.medx-embedded .medx-app-body .medx-topbar,html.medx-embedded .medx-app-body .medx-sidebar { display:none!important; }
+@media(max-width:1000px) { .medx-layout.mobile-sidebar-open .medx-sidebar-overlay { z-index:1050; } }

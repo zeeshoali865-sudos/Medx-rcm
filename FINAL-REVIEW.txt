@@ -1,0 +1,4 @@
+MEDX Enterprise v4.5 — stabilization release
+See INSTALL-AND-TEST.txt, docs/DEPLOYMENT.md, and docs/BUILD-VALIDATION.txt.
+The existing database and document uploads must be preserved separately.
+Only synthetic data and simulation workflows are supported by this build.

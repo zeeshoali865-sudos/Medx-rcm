@@ -1,0 +1,53 @@
+MEDX ENTERPRISE v4.4 — UNIFIED PROVIDER REGISTRATION & CLINICAL LOGIN
+Existing v4.3 installation (no command prompt)
+1. Back up medx_rcm using phpMyAdmin Export, the existing application folder,
+   local config and private storage. Stop Apache. Keep the backup outside htdocs.
+2. Extract the new ZIP so C:\xampp\htdocs\medx-rcm\index.php exists. Restore
+   customized local configuration only; keep private storage outside htdocs.
+3. Start Apache and MySQL. Visit http://localhost/phpmyadmin/ and click medx_rcm.
+   Import ONLY database/upgrade-provider-accounts.sql for a working v4.3.
+   No original schema or seed data import. This adds one table, no data deletion.
+   If v4.3 scheduling migration was not installed, install that first using
+   docs/V43-REFERENCE.txt. Prior migrations remain required.
+4. Sign in as administrator, choose Providers & Accounts:
+   http://localhost/medx-rcm/modules/providers/index.php
+5. Select practice. Register provider: enter provider details, unique email,
+   temporary password and confirmation (12-72 bytes), select weekly working
+   days/hours/breaks and appointment length, confirm hours before saving.
+   New active provider: one provider record, one clinical login, one practice,
+   weekly availability automatically used by patient portal.
+   Inactive providers are not bookable and their linked staff login is suspended.
+6. Existing demo providers: click Generate missing provider logins for the selected practice.
+   Confirm delivery. Copy the distinct temporary passwords displayed once.
+   Bulk skips duplicate/invalid emails and any email already in users; it
+   never resets existing accounts. Individual Account actions allow new login,
+   independently verified link to an existing matching clinical account, or
+   reset. Existing link requires one Clinical Provider role, organization and
+   exact practice. Update old account access in Employees before linking.
+   All login creation/reset requires admin authorization.
+7. Sign out of admin. Staff/doctor login:
+   http://localhost/medx-rcm/auth/login.php
+   Provider signs in with their unique email and temporary password, changes
+   password on the first login, then opens their own clinical dashboard:
+   http://localhost/medx-rcm/dashboards/provider.php
+8. Patient portal:
+   http://localhost/medx-rcm/portal/index.php?tab=appointments
+   Select the same practice's active provider, select a future working day.
+   Slots refresh automatically; manual Find times also works. Book, reschedule
+   and cancel synthetic appointments. Provider dashboard shows their own
+   bookings for the next 14 days, including status changes.
+9. Check failure cases: duplicate email / NPI or invalid hours must not create
+   partial accounts; wrong confirmation rejected; wrong practice restricted;
+   password reset invalidates an old provider session; inactive provider no
+   longer appears in patient booking. Existing appointments remain preserved.
+   Use Provider Availability to assign actual hours for any older providers
+   without rules. No assumed hours are applied to existing records.
+
+Scope: Local academic/synthetic-data project, not production ready. No email
+or SMS delivery/account identity verification service. Admin independently
+verifies provider and securely delivers credentials. New/reset passwords are
+hashed; initial bulk secrets visible only in response. Existing clinical
+modules retain the earlier assigned-practice permissions; only the new
+provider's own dashboard schedule is explicitly provider-scoped.
+PHP/MySQL integration not run in the packaging environment. Perform all checks
+above on XAMPP before using beyond a demo. Do not upload real patient data.

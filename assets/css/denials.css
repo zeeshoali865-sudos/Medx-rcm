@@ -1,0 +1,499 @@
+/* MEDX SOFT - Denial Intelligence Center */
+
+.denial-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px;
+    margin-bottom: 24px;
+    border: 1px solid #26364a;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        #131f30,
+        #102b32,
+        #131f30
+    );
+}
+
+.denial-eyebrow {
+    display: block;
+    color: #2dd4bf;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.denial-hero h1 {
+    color: #f1f5f9;
+    font-size: 29px;
+    margin: 0 0 10px;
+}
+
+.denial-hero p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.denial-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.denial-stat {
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 15px;
+    padding: 22px;
+    transition: .2s ease;
+}
+
+.denial-stat:hover {
+    transform: translateY(-3px);
+    border-color: #2dd4bf;
+}
+
+.denial-stat span {
+    display: block;
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.denial-stat h2 {
+    color: #f1f5f9;
+    font-size: 25px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.denial-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.denial-icon.red {
+    color: #f87171;
+    background: rgba(248, 113, 113, .12);
+}
+
+.denial-icon.green {
+    color: #4ade80;
+    background: rgba(74, 222, 128, .12);
+}
+
+.denial-icon.blue {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, .12);
+}
+
+.denial-icon.amber {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, .12);
+}
+
+.denial-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.denial-shortcuts a {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 15px;
+    padding: 24px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.denial-shortcuts a:hover {
+    border-color: #2dd4bf;
+    background: #172b37;
+}
+
+.denial-shortcuts svg {
+    color: #2dd4bf;
+    width: 27px;
+    height: 27px;
+}
+
+.denial-shortcuts strong {
+    color: #f1f5f9;
+    font-size: 15px;
+}
+
+.denial-shortcuts span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.denial-panel {
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.denial-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f1f5f9;
+    font-size: 17px;
+    margin: 0 0 22px;
+}
+
+.denial-panel h2 svg {
+    color: #2dd4bf;
+}
+
+.denial-panel p {
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+.denial-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.denial-panel-heading h2 {
+    margin-bottom: 5px;
+}
+
+.denial-chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.denial-progress {
+    background: #26364a;
+    border-radius: 20px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.denial-progress > div {
+    height: 100%;
+    background: linear-gradient(90deg, #0d9488, #2dd4bf);
+    border-radius: 20px;
+}
+
+.denial-code {
+    color: #2dd4bf;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.denial-muted {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.denial-badge {
+    display: inline-flex;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.denial-badge.critical {
+    color: #f87171;
+    background: rgba(248, 113, 113, .12);
+}
+
+.denial-badge.high {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, .12);
+}
+
+.denial-badge.medium {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, .12);
+}
+
+.denial-badge.low {
+    color: #4ade80;
+    background: rgba(74, 222, 128, .12);
+}
+
+.denial-red {
+    color: #f87171 !important;
+    font-size: 12px;
+}
+
+.denial-amber {
+    color: #fbbf24 !important;
+}
+
+.denial-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.denial-input {
+    box-sizing: border-box;
+    background: #0b1220;
+    border: 1px solid #26364a;
+    color: #f1f5f9;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font: inherit;
+    outline: none;
+}
+
+.denial-input:focus {
+    border-color: #2dd4bf;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, .08);
+}
+
+textarea.denial-input {
+    width: 100%;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.denial-space {
+    margin-top: 22px;
+}
+
+.denial-intelligence {
+    border-color: rgba(45, 212, 191, .25);
+    background: linear-gradient(
+        120deg,
+        #131f30,
+        #112a32
+    );
+}
+
+.denial-analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.denial-analysis-grid > div {
+    background: #0b1220;
+    border: 1px solid #26364a;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.denial-analysis-grid span {
+    color: #2dd4bf;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.denial-analysis-grid p {
+    font-size: 13px;
+    color: #e2e8f0;
+    margin: 10px 0 0;
+}
+
+.denial-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+}
+
+.denial-score-layout {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.denial-score-ring {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #2dd4bf calc(var(--score) * 1%),
+        #26364a 0
+    );
+    padding: 11px;
+    box-sizing: border-box;
+}
+
+.denial-score-ring > div {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #131f30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.denial-score-ring strong {
+    font-size: 38px;
+    color: #f1f5f9;
+}
+
+.denial-score-ring span {
+    color: #94a3b8;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.denial-timeline {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid #26364a;
+}
+
+.denial-timeline-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2dd4bf;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.denial-timeline strong {
+    color: #f1f5f9;
+    font-size: 14px;
+}
+
+.denial-timeline p {
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.denial-timeline small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.denial-notice {
+    padding: 16px 20px;
+    background: rgba(45, 212, 191, .06);
+    border: 1px solid rgba(45, 212, 191, .2);
+    color: #2dd4bf;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.denial-letter {
+    padding: 25px;
+    border-radius: 12px;
+    background: #0b1220;
+    border: 1px solid #26364a;
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.denial-task {
+    border: 1px solid #26364a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.denial-task strong {
+    color: #f1f5f9;
+}
+
+.denial-knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.denial-knowledge-card {
+    background: #0b1220;
+    border: 1px solid #26364a;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.denial-knowledge-card h3 {
+    color: #f1f5f9;
+    font-size: 15px;
+}
+
+.denial-knowledge-card p {
+    font-size: 13px;
+}
+
+.denial-knowledge-card strong {
+    color: #2dd4bf;
+    font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+
+    .denial-stats,
+    .denial-knowledge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .denial-hero,
+    .denial-panel-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .denial-stats,
+    .denial-shortcuts,
+    .denial-form-grid,
+    .denial-analysis-grid,
+    .denial-knowledge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .denial-hero {
+        padding: 20px;
+    }
+
+    .denial-hero h1 {
+        font-size: 23px;
+    }
+
+    .denial-panel {
+        padding: 18px;
+    }
+}

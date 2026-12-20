@@ -1,0 +1,21 @@
+.medx-advanced .adv-shortcuts{display:flex;gap:7px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #2b4257}
+.adv-shortcuts a{padding:8px 10px;font-size:12px;color:#a5bed3;border-radius:7px;text-decoration:none;background:#0e1b2a}
+.adv-shortcuts a[aria-current],.adv-shortcuts a:hover{color:#7bf0df;background:#173b40}
+.adv-patient-select .ops-toolbar{margin-bottom:14px}
+.adv-notice{padding:14px 16px;border:1px solid #526044;border-radius:9px;background:#303726;color:#f4e3b5;font-size:13px;line-height:1.55;margin-bottom:18px}
+.adv-detail{padding:10px 0;border-bottom:1px solid #294055;font-size:13px}
+.adv-detail:last-child{border:0}.adv-detail strong{color:#95b3ca;font-size:11px;letter-spacing:.2px}.adv-detail p{margin:4px 0;color:#ecf4fa;white-space:normal;overflow-wrap:anywhere}
+.adv-workflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.adv-workflow article{border:1px solid #2c4056;background:#142537;border-radius:10px;padding:15px}
+.adv-workflow h3{margin:0 0 8px;font-size:14px;color:#eaf7fa}
+.adv-workflow p{font-size:12px;line-height:1.45}
+.adv-credential{padding:16px;background:#193b3c;border:1px solid #3d786d;border-radius:12px;margin-bottom:16px}
+.adv-credential code{display:block;overflow-wrap:anywhere;font-size:16px;padding:8px 0;color:#b2fcea;user-select:all}
+.adv-print .ops-table td{white-space:normal}
+.adv-patient-select select{max-width:100%}
+@media print{
+  body.medx-app-body{color:#000!important;background:#fff!important}
+  body:has(.adv-print) .medx-sidebar,body:has(.adv-print) .medx-header,body:has(.adv-print) .medx-topbar,body:has(.adv-print) .ops-head,body:has(.adv-print) .adv-patient-select,body:has(.adv-print) .adv-no-print{display:none!important}
+  body:has(.adv-print) .medx-main{margin:0!important;padding:0!important}
+  .adv-print,.adv-print *{color:#000!important;background:#fff!important;border-color:#aaa!important}
+}

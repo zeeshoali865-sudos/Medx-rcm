@@ -1,0 +1,134 @@
+MEDX SOFT / MEDX RCM 3.0
+Practice, clinical training, patient portal and revenue-cycle workflows
+ACADEMIC / LOCAL TEST RELEASE — not a production EHR, prescribing or billing system.
+
+UPGRADE (XAMPP; no terminal required)
+1. Export your existing medx_rcm database in phpMyAdmin. Back up the current
+   C:\xampp\htdocs\medx-rcm folder and all private documents outside htdocs.
+2. Stop Apache. Move the existing medx-rcm folder outside htdocs. Extract this ZIP
+   to C:\xampp\htdocs so index.php is in C:\xampp\htdocs\medx-rcm.
+   Preserve local configuration/env variables and your existing private document path.
+3. Start MySQL and Apache. In phpMyAdmin select medx_rcm. If v2.0 is NOT installed,
+   import database/upgrade-v2.sql first. If v2 was installed successfully, skip it.
+   Then import database/upgrade-v3.sql. The final SELECT lists 11 added tables.
+   Stop if phpMyAdmin reports a migration error. Neither migration drops existing
+   tables or imports a full dump. No test patients or employee passwords are seeded.
+4. Login with your existing admin account at http://localhost/medx-rcm/.
+   Logout/login and Ctrl+F5. Open System Settings > System Health and confirm
+   the v2 and v3 tables exist.
+5. New workspace links appear based on permission. Clinical Provider and
+   Diagnostic Staff roles are added; assign an active practice to any new
+   non-admin account. Existing user's roles do not change automatically.
+   Admin receives all 18 new permissions. The other default role grants are
+   defined in upgrade-v3.sql. Review them for your training scenario.
+6. Patient portal: Admin > Portal Accounts -> choose a SYNTHETIC patient ->
+   Issue temporary credentials. Copy the displayed temporary password once.
+   Open http://localhost/medx-rcm/portal/index.php (separate login). Change the
+   password on first login. Do not use a staff login on the patient portal.
+   Reset revokes prior sessions; Disable blocks subsequent patient requests.
+
+NEW WORKFLOWS (v2 features remain)
+- Clinical Chart: per-patient problem/allergy descriptions, encounter-linked
+  SOAP notes with draft, edit, stale-edit prevention and finalization lock.
+  A saved SOAP draft blocks encounter checkout until finalized. Finalizing is
+  an academic record action, NOT a legally validated medical signature.
+  No full chart amendment, release, diagnosis or clinical coding engine.
+- Laboratory & Imaging: draft, edit draft, locally requested, manual result,
+  reviewed by Clinical Provider/Admin or cancel. No outbound laboratory orders.
+- Medications: documented medication history, local preparation drafts,
+  edit draft, mark reviewed draft, inactivate history/cancel draft.
+  No prescriptions are generated or transmitted to a pharmacy; no dosing,
+  drug interaction, dispensing or drug database integration.
+- Immunization history: manual historical source/date/vaccine/lot/manufacturer
+  records, mark entered in error. No vaccinations are recommended or reported
+  to an external immunization registry.
+- Telehealth: linked coordination status for existing telehealth appointments;
+  existing scheduling / check-in still controls the visit. No media stream,
+  external room, provider conferencing, consent platform or actual video.
+- Patient statements: snapshots of existing USD claim patient responsibility
+  when posted insurer payments exist and claim status meets local filter.
+  Does NOT convert insurer AR to a patient balance. Before release it
+  recomputes and compares the snapshot; previous release is superseded.
+  Statements are labelled training only, never payable. Can void a snapshot.
+  No online payments, automatic collection or real financial communication.
+- Patient portal: isolated localhost-only authentication, random per-patient
+  login and temporary password, one-use issue nonce, enforced password change,
+  login rate limits, version-revoked sessions, CSRF and account ownership checks.
+  Patients see their own appointments, released statement, administrative
+  requests/replies only. Staff review requests; these do not auto-book.
+  Portal logs success/password change/request metadata without message content.
+  No self-registration, email/SMS recovery, production MFA or clinical chart
+  release. Use dummy records; no real PHI. Access from other devices is blocked.
+- Population worklist: practice-scoped active patients, primary coverage gaps,
+  no-show outreach, pending documentation; capped displayed list sizes.
+- Documentation/safety review: incomplete encounters, draft SOAP/intake,
+  open diagnostic orders and unreviewed medication drafts subject to access.
+  Administrative flags ONLY, not clinical decision support, diagnosis,
+  treatment recommendations, drug interaction checks or vaccine scheduling.
+- Integration Test Center: local test queues for claim, eligibility and reviewed
+  medication drafts. Manual test pass/fail/cancelled only; no external traffic
+  and no mutation of the actual claim, coverage or prescription status.
+  Live clearinghouse, real-time eligibility and eRx integrations are NOT connected.
+
+SMOKE TESTS (no real patient data)
+A. Admin: verify all 11 v3 and 5 v2 tables. Existing claims/AR, coding, HCFA,
+   payment/denials, docs, insurance and dashboard must open as before.
+B. Create/confirm/check in a synthetic appointment; start encounter. Open chart
+   from encounter or patient profile. Add a problem/allergy item. Draft and update
+   SOAP; leave draft and verify checkout is blocked. Finalize note; subsequent
+   edits should fail. Two browser tabs editing the same draft: second stale
+   edit must be rejected. Complete checkout -> billing (documentation received).
+C. Clinical Provider in assigned practice: draft diagnostic order, edit, mark
+   locally requested, record manual result, review. Diagnostic Staff should
+   be able to record a local result but not mark it clinically reviewed.
+   Test cancellation of draft and local request. No external service is called.
+D. Clinical Provider: create reported medication history, inactive it; create
+   and edit prescription preparation draft, mark reviewed, cancel. Add
+   immunization history and mark entered in error. No prescribing/dispensing.
+E. Front Desk: book Telehealth type; create coordination record, confirm booking,
+   mark readiness, check in, mark finished. No actual video call exists.
+F. Billing/Admin: choose a test patient with reconciled posted insurance
+   payments and recorded patient responsibility. Generate draft, view/print.
+   Change a test payment before release: stale draft must be rejected. Generate
+   again and release. A second released statement supersedes earlier release.
+   Verify void removes it from the portal. Never use as a real bill.
+G. Admin: issue credentials for two different dummy patients. Sign in using
+   each portal login, change required temporary password, confirm no cross-patient
+   appointments, messages or statements. Try supplying another patient's ID
+   in portal URL: it must have no effect. Disable/reset account -> session
+   must lose access. Retry bad credentials -> throttled.
+H. Patient: request appointment; Front Desk or Admin opens Patient Requests,
+   replies, closes. Patient sees response. No booking is created automatically;
+   use existing schedule to confirm. Try old CSRF or direct URL from unrelated
+   employee practice; access must fail.
+I. Population and review: only assigned practice lists, permissions gate links.
+   Create draft notes, pending visits and orders to verify displayed counts.
+   No automated clinical recommendations should appear.
+J. Integration Test Center: select source claim/policy/reviewed medication draft
+   with respective permission; create queued_test; record local test result.
+   Check claim, eligibility and medication original status is unchanged.
+K. Test narrow/mobile layout and original v2 operations, location, intake,
+   encounter charge linkage and tasks, using V2-INSTALL-REFERENCE.txt test list.
+
+PRODUCTION GAPS (do not deploy as real clinical/financial software)
+- Credentials, vendor agreements and approved test environments for clearinghouse,
+  payer eligibility, pharmacy network, video provider, lab and immunization interfaces.
+- Real request/response adapters, versioned validated schemas, error handling,
+  retry/idempotency, reconciliation, independent end-to-end partner certification.
+- Verified medical provider identity/signing authority and clinical model,
+  amendment/history workflows, terminology and medication reference data,
+  operational policy validation, clinical risk safety and regression validation.
+- Independent security review, deployment controls, patient identity verification,
+  MFA and recovery, privacy/security assessments and regulatory compliance review.
+  No compliance certification or legal signing claims are made.
+
+VALIDATION
+V2 archive used as input, prior file paths preserved. Static source/route,
+migration table and archive integrity checks completed; existing JavaScript
+syntax checked. PHP CLI and a running MySQL/MariaDB instance are unavailable
+in the preparation environment. Actual PHP lint, migration execution, login,
+permissions, concurrent transactions, UI rendering and workflows need the
+above XAMPP smoke tests. If an error occurs check C:\xampp\apache\logs\error.log.
+
+Keep all original backups. To roll back, restore the old folder and matching
+database backup together; export any new test data first if needed.

@@ -1,0 +1,491 @@
+/* MEDX SOFT - Workforce Administration */
+
+.emp-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 30px;
+    margin-bottom: 24px;
+    border: 1px solid #26364a;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        #131f30,
+        #123238,
+        #131f30
+    );
+}
+
+.emp-eyebrow {
+    color: #2dd4bf;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.emp-hero h1 {
+    color: #f1f5f9;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.emp-hero p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.emp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.emp-stat {
+    padding: 22px;
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 16px;
+    transition: .2s;
+}
+
+.emp-stat:hover {
+    transform: translateY(-3px);
+    border-color: #2dd4bf;
+}
+
+.emp-stat span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 16px 0 10px;
+}
+
+.emp-stat h2 {
+    color: #f1f5f9;
+    font-size: 29px;
+    margin: 0;
+}
+
+.emp-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.emp-icon.teal {
+    background: rgba(45, 212, 191, .1);
+    color: #2dd4bf;
+}
+
+.emp-icon.blue {
+    background: rgba(96, 165, 250, .1);
+    color: #60a5fa;
+}
+
+.emp-icon.amber {
+    background: rgba(251, 191, 36, .1);
+    color: #fbbf24;
+}
+
+.emp-icon.red {
+    background: rgba(248, 113, 113, .1);
+    color: #f87171;
+}
+
+.emp-panel {
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    min-width: 0;
+}
+
+.emp-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f1f5f9;
+    font-size: 17px;
+    margin: 0 0 24px;
+}
+
+.emp-panel h2 svg {
+    color: #2dd4bf;
+    width: 20px;
+    height: 20px;
+}
+
+.emp-panel h3 {
+    color: #f1f5f9;
+    font-size: 16px;
+}
+
+.emp-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.emp-shortcuts a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #131f30;
+    border: 1px solid #26364a;
+    border-radius: 14px;
+    padding: 20px;
+    color: #2dd4bf;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.emp-shortcuts a:hover {
+    border-color: #2dd4bf;
+}
+
+.emp-shortcuts a > div {
+    flex: 1;
+}
+
+.emp-shortcuts strong {
+    display: block;
+    color: #f1f5f9;
+    font-size: 14px;
+}
+
+.emp-shortcuts span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.emp-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.emp-filters input,
+.emp-filters select {
+    min-width: 0;
+    width: 100%;
+    padding: 12px;
+    background: #0b1220;
+    color: #f1f5f9;
+    border: 1px solid #26364a;
+    border-radius: 9px;
+    outline: none;
+}
+
+.emp-filters input:focus,
+.emp-filters select:focus {
+    border-color: #2dd4bf;
+}
+
+.emp-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.emp-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #134e4a;
+    color: #5eead4;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.emp-person strong {
+    display: block;
+    color: #f1f5f9;
+    font-size: 13px;
+}
+
+.emp-person small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.emp-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.emp-status.active {
+    background: rgba(45, 212, 191, .1);
+    color: #2dd4bf;
+}
+
+.emp-status.pending {
+    background: rgba(251, 191, 36, .1);
+    color: #fbbf24;
+}
+
+.emp-status.suspended,
+.emp-status.disabled {
+    background: rgba(248, 113, 113, .1);
+    color: #f87171;
+}
+
+.emp-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #2dd4bf;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.emp-edit svg {
+    width: 15px;
+    height: 15px;
+}
+
+.emp-security {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid rgba(45, 212, 191, .2);
+    background: rgba(45, 212, 191, .05);
+    border-radius: 13px;
+    color: #2dd4bf;
+}
+
+.emp-security > svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.emp-security p {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 7px 0 0;
+}
+
+.emp-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.emp-role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.emp-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px;
+    background: #0b1220;
+    border: 1px solid #26364a;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.emp-choice:hover,
+.emp-choice:has(input:checked) {
+    border-color: #2dd4bf;
+    background: rgba(45, 212, 191, .05);
+}
+
+.emp-choice input {
+    accent-color: #0d9488;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.emp-choice strong {
+    display: block;
+    color: #f1f5f9;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.emp-choice span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 6px;
+}
+
+.emp-notice {
+    padding: 15px 18px;
+    margin-top: 20px;
+    background: rgba(45, 212, 191, .05);
+    border: 1px solid rgba(45, 212, 191, .2);
+    border-radius: 10px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.emp-muted {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.emp-teal {
+    color: #2dd4bf;
+    font-size: 12px;
+}
+
+.emp-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    padding-bottom: 24px;
+}
+
+.emp-matrix th:not(:first-child),
+.emp-matrix td:not(:first-child) {
+    text-align: center;
+}
+
+.emp-matrix td small {
+    display: block;
+    margin-top: 5px;
+}
+
+.emp-allowed {
+    color: #2dd4bf;
+}
+
+.emp-denied {
+    color: #475569;
+}
+
+.emp-allowed svg,
+.emp-denied svg {
+    width: 19px;
+    height: 19px;
+}
+
+.emp-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.emp-event {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.emp-event-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #134e4a;
+    color: #2dd4bf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.emp-event-content {
+    flex: 1;
+    min-width: 0;
+    background: #0b1220;
+    border: 1px solid #26364a;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.emp-event-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.emp-event-heading strong {
+    color: #f1f5f9;
+    font-size: 13px;
+}
+
+.emp-event-heading small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.emp-event-content p {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1150px) {
+
+    .emp-stats,
+    .emp-role-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .emp-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .emp-hero h1 {
+        font-size: 24px;
+    }
+
+    .emp-stats,
+    .emp-role-grid,
+    .emp-form-grid,
+    .emp-shortcuts,
+    .emp-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .emp-panel {
+        padding: 16px;
+    }
+
+    .emp-actions {
+        flex-wrap: wrap;
+    }
+}

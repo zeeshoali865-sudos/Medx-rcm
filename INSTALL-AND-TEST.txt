@@ -1,0 +1,56 @@
+MEDX ENTERPRISE v4.5 — STABILIZATION AND HOSTED DEMONSTRATION RELEASE
+
+EXISTING XAMPP INSTALLATION (no command prompt needed)
+1. Export the existing medx_rcm database in phpMyAdmin and back up the current
+   medx-rcm folder, custom local settings and private document folder outside
+   htdocs. Stop Apache. Keep the backup outside the public web root.
+2. Extract the new ZIP so C:\xampp\htdocs\medx-rcm\index.php exists.
+   Restore custom environment settings, not old PHP source files. Leave the
+   existing database and private files in place. Start Apache and MySQL.
+3. Log in as the existing administrator. Open:
+   http://localhost/medx-rcm/modules/settings/upgrades.php
+   Review the stages. If pending, confirm your backup and click Apply missing
+   upgrades once. No manual SQL imports are needed for a compatible database.
+   The tool is localhost-only for writes, executes fixed additive migrations,
+   records applied stages, and detects an incomplete or incompatible schema.
+   Existing complete stages are recognized; incomplete stages may receive their
+   standard permission grants. It does not restore a missing baseline database,
+   silently alter incompatible columns, delete data, or seed new accounts.
+4. Open http://localhost/medx-rcm/modules/settings/health.php and review results.
+5. Open Providers & Accounts:
+   http://localhost/medx-rcm/modules/providers/index.php
+   Register active provider with real demo working hours and temporary password.
+   For old active unlinked providers, generate individual missing login accounts.
+   Copy temporary credentials once, securely. Existing accounts are not reset.
+   Activation without recurring hours now requires entering and confirming them.
+   Cancel or reassign future appointments before deactivating their provider.
+6. Sign in as a newly linked provider and change the temporary password.
+   Dashboard: http://localhost/medx-rcm/dashboards/provider.php
+   My Patients derives care relationships from non-cancelled/no-show assignments
+   and non-cancelled encounters. Restricted routes include scoped clinical chart,
+   orders, medications, immunizations, telehealth and approved record releases.
+   Other practice-wide patient/billing routes remain restricted to staff.
+   A provider may review the clinical history of a patient in their care; only
+   their own encounters and author-owned drafts may be edited as applicable.
+7. Patient portal: http://localhost/medx-rcm/portal/index.php
+   Synthetic account: view available provider/date slots, book, reschedule,
+   cancel. Staff scheduling now checks the same recurring office hours, breaks,
+   locations and exceptions; an explicitly published special slot also works.
+   Existing bookings are preserved if hours are changed. Review prior conflicts.
+8. Verify valid/invalid provider login, duplicate email, inactive activation,
+   duplicate slot booking, lunch/holiday/out-of-hours rejection, staff scheduling,
+   patient record releases; test that provider A cannot open patient B's chart
+   or legacy practice-wide patient/claim routes. Use separate synthetic accounts.
+9. Verify RCM demo workflows in a separate synthetic database: charge validation,
+   claim, simulated payment, denial and AR. No actual data transmission.
+
+HOSTED DEMO: See docs/DEPLOYMENT.md and docs/contabo-apache.example.conf.
+The public portal is OFF by default. Direct HTTPS, configured exact hostname,
+dedicated database credentials, and explicit MEDX_PORTAL_REMOTE=1 allow a
+synthetic-data staging portal. No actual patient data, billing transmission,
+clinical care, HIPAA certification or independent security validation is implied.
+The existing working database is not embedded in the package. Export/import
+your synthetic database privately; use a separate schema administrator for
+hosted migration. Do not use root/empty credentials or upload backups to webroot.
+
+BUILD VALIDATION: see docs/BUILD-VALIDATION.txt.

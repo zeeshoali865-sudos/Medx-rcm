@@ -1,0 +1,113 @@
+MEDX RCM 2.0 — PRACTICE & REVENUE WORKSPACE
+Update for the existing MEDX RCM (Core PHP / MySQL or MariaDB) installation.
+This is an academic/integration-test release, not a certified EHR or production-ready billing system.
+
+INSTALL ON XAMPP (no terminal required)
+1. In phpMyAdmin export the current medx_rcm database as SQL. Keep that backup outside htdocs.
+   Back up C:\xampp\htdocs\medx-rcm and the private document directory.
+2. Stop Apache. Move the old medx-rcm folder outside htdocs as a backup.
+3. Extract this release in C:\xampp\htdocs. It contains a medx-rcm folder.
+   Confirm C:\xampp\htdocs\medx-rcm\index.php exists.
+   If you customized database.php or used environment variables, preserve those settings.
+4. Start MySQL and Apache. In phpMyAdmin select medx_rcm, then Import.
+   Choose C:\xampp\htdocs\medx-rcm\database\upgrade-v2.sql and click Import/Go.
+   It adds five tables and new RBAC entries; it does not replace the base database.
+   At the end confirm medx_facilities, medx_appointments, medx_visits, medx_tasks,
+   and medx_visit_intake appear. Never import a full old dump over your live database.
+   If migration shows an error, stop and investigate before using the new pages.
+5. Open http://localhost/medx-rcm/ and log in with your existing account.
+   Log out and back in to see any new role permissions. Ctrl+F5 refreshes CSS.
+   Admin: look under Workspace > Practice Operations or open
+   http://localhost/medx-rcm/modules/operations/index.php
+6. Preserve private documents in the existing storage location, usually
+   C:/xampp/medx-private/patient-documents or your configured MEDX_DOCUMENT_PATH.
+   Never put private documents or database backups inside htdocs.
+
+NEW MODULES AND WORKFLOW
+- Practice Operations: practice-scoped daily schedule, visit and assigned-task metrics.
+- Appointments: day/week strip, patient/provider selection, facility, visit type,
+  provider/patient overlap checks, confirm, reschedule, no-show, cancel and check-in.
+  Times stored UTC, displayed in practice timezone. Booking requires future start;
+  same-day demonstration: choose a later time today, then check in. No-show requires
+  scheduled end to pass. On daylight-saving repeated local hours the platform uses
+  PHP timezone resolution; no disambiguation UI is included.
+- Encounters: check-in creates exactly one encounter per appointment. Waiting ->
+  in progress -> documentation received -> ready for billing -> linked charge.
+  Checkout is blocked when saved intake is still draft. Administrative notes only.
+- Patient Intake: optional locally recorded vitals, reported allergies/medication
+  history and observations; draft and locked finalized record. Blank is not recorded.
+  Numeric checks validate storage format/units, not clinical appropriateness.
+  There is no clinical risk algorithm, medication ordering, legally validated
+  signing, prescription delivery or clinical amendment workflow.
+- Service Locations: add/edit/deactivate practice-specific scheduling locations.
+  Open bookings block deactivation. Locations do NOT automatically set claim POS.
+- Task Board: practice-scoped assignment, due dates, priority, optional patient,
+  start, complete, reassign and cancel. Non-managers see and update their own tasks.
+- Encounter billing handoff: prefilled patient, provider and service date; save
+  existing Charge Entry to create one linked charge transactionally, or link an
+  existing matching non-void charge. Edits cannot change provider/date on a linked
+  charge. Void-linked charges can be released for a new charge. Linked is not paid.
+  Coverage panel shows locally recorded data and links to insurance, eligibility,
+  authorizations, referrals and medical records according to access.
+- Patient profile adds appointment and encounter shortcuts.
+- Sidebar exposes existing AR, work buckets, coding, payer, eligibility, referrals,
+  authorizations, payments, ERA, HCFA and claim registers without duplicating them.
+- Front Desk and Clinical Intake Staff roles are added. No account is created and
+  existing user roles are not changed. Existing Administrator receives new rights,
+  RCM Manager receives operational supervision, Medical Biller receives handoff
+  rights, Medical Coder receives encounter read access. Role grants are additive.
+  Employees module: create assigned practice staff and select the intended role.
+  Review global role permissions; re-running migration restores default new grants.
+
+SMOKE TEST (synthetic data only)
+A. Administrator: check System Settings > System Health (all 5 new tables present).
+B. Choose practice, add active location, open Schedule, choose active synthetic
+   patient and provider, book later today. Try overlapping appointments for the same
+   provider or patient; save must be rejected. Book another provider and different
+   patient. Reschedule unconfirmed/confirmed booking; confirm it again.
+C. Check in once. Repeating check-in must not create a second encounter. Open
+   Encounters: waiting. Start encounter. Intake: save draft; try checkout while draft
+   exists (blocked). Finalize recorded synthetic intake; reload, editing locked.
+   Check documentation received; checkout -> ready for billing; appointment completed.
+D. Medical Biller or Administrator: choose Create linked charge. Verify patient,
+   provider and service date match. Select correct insurance, place of service,
+   synthetic valid local code and diagnosis, save draft or validate. The encounter
+   should show Charge Linked. Try a different provider/date (must be rejected);
+   open linked charge, validate claim and HCFA in existing workflow. No live transmission.
+   For an existing matching charge, use Link charge instead; unrelated and reused
+   charges must not link. If a linked charge is voided, use Release voided charge.
+E. Manager: create task assigned to an active staff member in practice. Login as
+   that employee: My tasks contains it, start and complete. Verify they cannot
+   create/reassign another person's tasks without permission.
+F. Front Desk employee: sees scheduling/insurance/visit read access; cannot manage
+   billing linkage or edit intake. Clinical Intake Staff: sees patient intake;
+   cannot book or post a charge unless a separate permitted role was assigned.
+   Test two practices and direct URLs with another practice's IDs: access denied.
+G. Existing workflows: patient directory, prior auth/referrals, insurance cards,
+   documents, charge CRUD, claim validation/correction, HCFA draft, simulated
+   payments/ERA, denial follow-up, AR search/work buckets, notifications, reports.
+H. Check mobile/narrow browser layout, empty states and XAMPP Apache error log at
+   C:\xampp\apache\logs\error.log if any page fails.
+
+LIMITS / SECURITY
+- Existing medx_rcm base schema must already exist. This archive contains only
+  additive migration SQL, not a full database dump or existing private files.
+- Use dummy records. Do not publish on the internet or store real patient data
+  before an independent security, privacy, database and clinical-workflow review.
+- Live eligibility, X12 clearinghouse transmission, ERA import, e-prescribing,
+  full clinical EHR, clinical decision support and regulatory certification are
+  not delivered. Existing simulated RCM workflows remain simulations.
+- Hosting requires configured dedicated least-privilege DB credentials, HTTPS,
+  private document storage outside webroot, restricted setup/config/database paths,
+  backup/restore plan, access and audit review. Keep local XAMPP demo credentials local.
+- Rollback: restore your backed-up folder and database together; if new demo
+  activity exists, export it separately first. This release does not drop tables.
+
+VALIDATION PERFORMED
+Archive structure and original path preservation checked, new navigation destinations
+checked, JavaScript syntax checked with Node, and changed PHP source token/delimiter
+balance checked. The prior medx_rcm database dump provided by the user was inspected
+for table and permission compatibility; its data was not copied into this package.
+PHP CLI and a running MySQL/MariaDB instance are unavailable in the preparation
+environment. Actual PHP lint, login, migration, transactions, UI rendering and
+end-to-end workflow must be validated on the XAMPP installation before use.

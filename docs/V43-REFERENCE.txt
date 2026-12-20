@@ -1,0 +1,83 @@
+MEDX ENTERPRISE v4.3 — RECURRING PROVIDER SCHEDULES / PATIENT PORTAL REDESIGN
+
+FOR AN EXISTING WORKING v4.2 INSTALLATION (NO COMMAND PROMPT)
+1. Back up your medx_rcm database using phpMyAdmin Export, your existing
+   C:\xampp\htdocs\medx-rcm directory, your local configuration and private files.
+2. Stop Apache. Move old medx-rcm source out of htdocs, then extract the new
+   ZIP so C:\xampp\htdocs\medx-rcm\index.php exists. Restore local config if
+   customized; do not move private storage into htdocs or lose private uploads.
+3. Start Apache and MySQL. Open http://localhost/phpmyadmin/ and select medx_rcm.
+   Import ONLY database/upgrade-provider-schedule.sql. It adds two tables with
+   explicitly qualified names; it does not delete or modify any earlier tables.
+   If not already on v4.2, complete the earlier core and portal/onboarding
+   migrations documented in docs/V42-REFERENCE.txt first.
+4. Sign in again as staff administrator, Ctrl+F5. Patient's existing login,
+   record releases, appointments and messages remain unchanged.
+5. Staff -> Patient Portal -> Provider Availability:
+   http://localhost/medx-rcm/modules/portal/availability.php
+   Select the patient's assigned practice and an active provider.
+   Select Mon-Fri, start 09:00, end 17:00, break 13:00-14:00,
+   length 30 minutes, Consultation and real practice location if applicable.
+   Save weekly schedule. Test with synthetic data only.
+   All 5 day windows are stored together. You never need to publish each slot.
+6. To change hours, select applicable days and check Replace all previous
+   working windows on the selected days, then save. This disables the old
+   selected-day rules without moving/cancelling existing visits.
+   Add another non-overlapping day/window if needed. Disable a rule to stop it.
+7. To block leave or holiday, select provider (or all providers for a practice
+   holiday), date/date range and optional partial-day times, then Block
+   availability. Existing appointments must be reviewed separately by staff.
+   Remove block reopens only currently eligible times.
+8. Patient portal: http://localhost/medx-rcm/portal/index.php
+   New light workspace with navy sidebar, responsive layout, clearer visit
+   details, profile, records, messages, billing and insurance.
+   Click Appointments, select provider and optional preferred date, Find times.
+   Default view lists next 14 days; choose a date up to 59 days ahead.
+   Choose a slot and confirm. Slot calculation excludes breaks, holidays,
+   existing appointment conflicts and inactive providers/locations.
+   Generated slots are virtual/read-only until booking; booking creates a closed
+   historical slot row for audit linkage, not a duplicate public time.
+9. Existing scheduled/confirmed future appointment can be rescheduled or
+   cancelled in Upcoming appointments. Cancelled slot becomes available only
+   if the rule remains enabled and no exception or other conflict exists.
+   Checked-in, completed, past and linked encounters/telehealth are not
+   self-service editable.
+10. Special Booking Slots remains available for one-off times. Published
+    special slots take priority over overlapping recurring windows. Exceptions
+    can block both regular and special portal slots. Existing staff booking
+    workflow stays intact; staff manage exceptions to booked appointments.
+    Existing core staff scheduling is not forced to follow portal hours.
+
+ACCEPTANCE CHECKLIST IN XAMPP (synthetic test patients)
+[ ] DB import succeeded; System Health shows new tables.
+[ ] Admin can configure one provider with Mon-Fri, 9-5, 13-14 break, 30 min.
+[ ] Multiple weekdays are saved in one submit, no manual daily slot publishing.
+[ ] Open patient portal with existing account; filter that provider and Monday.
+    14 possible slots before any bookings (9-13 and 14-17), no lunch times.
+[ ] Test next weekday without saving anything else. Sunday absent unless configured.
+[ ] Add second provider, select via filter; each provider schedule stays separate.
+[ ] Book one regular slot, verify existing staff schedule. Another patient
+    cannot book overlapping same-provider times; same patient cannot double-book.
+[ ] Reschedule to another time, cancel and test previous availability.
+[ ] Block an entire future date (provider leave), partial-day meeting, and
+    practice holiday; ensure availability excluded but existing visits unchanged.
+[ ] Replace selected-day schedule; obsolete choices cannot be booked from stale form.
+[ ] Change one provider's rules; other provider unaffected. Remove block.
+[ ] Verify a special one-time slot still works and overlaps are not offered twice.
+[ ] Staff without required permissions or another-practice ID cannot change schedules.
+[ ] Existing patient A cannot view/change patient B's appointments or records.
+[ ] Check patient portal on desktop, laptop and mobile, including long names,
+    no horizontal page overflow; mobile nav horizontally scrolls within itself.
+[ ] Check registration/recovery, record release, messages, insurance, billing,
+    profile and printed patient ID card.
+[ ] Check dates around daylight-saving transition; ambiguous transition slots
+    are omitted instead of publishing an uncertain time.
+[ ] Verify existing RCM workflows unchanged.
+
+Optional developer CLI: php tests/provider-availability-test.php.
+PHP and database integration were NOT executed in the build environment.
+Static checks covered source structure, migration, insert placeholders, routes,
+and existing JavaScript search test. A local browser executable was unavailable;
+visual and live PHP/MySQL testing must be performed in your XAMPP environment.
+No automated patient waitlist notifications, SMS/email OTP, production security
+certification, or live insurer/pharmacy integrations. Local synthetic-data demo.

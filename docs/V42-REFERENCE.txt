@@ -1,0 +1,80 @@
+MEDX ENTERPRISE 4.2 / PATIENT ACCESS
+Local synthetic-data demonstration. Requires working MEDX v4.0 with V2/V3 core.
+All existing RCM and clinical modules and Portal 2.0 are retained.
+
+INSTALL (NO COMMANDS)
+1. In phpMyAdmin export medx_rcm (SQL format). Back up C:\xampp\htdocs\medx-rcm,
+   local configuration, and private document storage.
+2. Stop Apache, move your old medx-rcm folder OUTSIDE htdocs. Extract this ZIP
+   so C:\xampp\htdocs\medx-rcm\index.php exists. Avoid double nesting.
+   Preserve your existing local environment configuration and private storage.
+3. Start Apache and MySQL. Open http://localhost/phpmyadmin/ and select medx_rcm.
+   Click Import. Choose ONE of these files in the new database folder:
+   - If Portal 2.0 was NOT installed or showed "Portal 2.0 tables missing":
+     upgrade-patient-portal-complete.sql (all 4 portal upgrade tables)
+   - If Portal 2.0 was already installed and worked:
+     upgrade-patient-onboarding.sql (only the new request table and permission)
+   Both target medx_rcm explicitly. They are additive. Do not import both or
+   reinstall the core database. Stop if an error appears.
+4. Sign out and back in as staff admin. Press Ctrl+F5.
+   Staff dashboard: http://localhost/medx-rcm/
+   Patient login: http://localhost/medx-rcm/portal/index.php
+   Register: http://localhost/medx-rcm/portal/access.php?mode=registration
+   Recovery: http://localhost/medx-rcm/portal/access.php?mode=recovery
+   Status: http://localhost/medx-rcm/portal/access.php?mode=status
+   Staff review: http://localhost/medx-rcm/modules/portal/onboarding.php
+
+WORKFLOW
+1. On the patient login page select Create account. Choose practice and
+   new/existing patient, enter demographics and at least one contact, select
+   a username, confirm verification and submit. Save the random request code.
+2. Staff -> Patient Portal -> Patient Registration Requests. Choose the
+   practice, open pending request, review possible duplicates. Verify the
+   requester independently, not via newly submitted email or phone alone.
+3. For an existing patient, select verified matching active record; birth date
+   must match. An existing account cannot be overwritten via registration.
+   For an adult new patient with no matches, verify in person, then approve
+   and create the record (requires patients.manage). Reject inaccurate requests.
+4. Copy the generated temporary credentials once and provide them only to the
+   independently verified patient. No automated email/SMS is sent.
+5. Patient signs in using those credentials, then sets a private password.
+6. Forgot password creates a recovery request without disclosing whether the
+   username exists. Staff verifies identity against trusted existing details,
+   issues new temporary password for active account; old sessions revoked.
+   Patient sets a new private password. Disabled accounts are not re-enabled.
+7. Request code checks pending/processed status but never displays credentials,
+   patient identity or records. Staff rejection reason stays internal.
+8. Retain Portal 2.0 booking, slot publishing, cancellation and rescheduling,
+   released-record, statement, insurance, profile and practice-message
+   workflows. See docs/V41-REFERENCE.txt for detailed instructions.
+
+ACCEPTANCE TESTS (run in XAMPP using synthetic data)
+[ ] System Health shows four portal upgrade tables. Existing RCM modules open.
+[ ] Submit new patient registration, confirm request pending, no login until
+    staff approves; request code status is generic and does not show login.
+[ ] Approve verified new patient: exactly one patient and one linked account.
+    First login requires password change; then test appointment booking.
+[ ] Submit matching existing patient: duplicate creation blocked, link the
+    independently verified candidate, no unverified details overwrite chart.
+[ ] Existing account cannot be replaced by registration; duplicate usernames
+    rejected. Approving again cannot create a second account.
+[ ] Staff without all portal.onboarding, portal.accounts and patients.view
+    permissions cannot see or access review; other practice request IDs fail.
+[ ] Mismatched DOB or inactive patient cannot be linked. New patient requires
+    patients.manage and in-person verification.
+[ ] New and unknown usernames use the same public recovery response; staff
+    can reset only an active verified account. Disabled account stays disabled.
+[ ] On reset old sessions/password stop working, temp password must change.
+[ ] Rejected request is not approved; request code shows processed only.
+[ ] Form nonce prevents repeat submission; request limits reject excess attempts;
+    incorrect CSRF or guessed receipt cannot access identity data.
+[ ] Confirm existing bookings, record release restrictions and RCM workflow.
+
+LIMITATIONS
+No real email/SMS OTP, reset links, identity-verification provider, child or
+guardian self-enrollment, payments, live payer or pharmacy integration.
+Admin/manual approval and verified credential delivery are intentional.
+Only adult self-registration; guardian-assisted registration is by practice.
+Portal remains localhost-only. Use synthetic data, not actual patient data.
+Static build and schema checks only; PHP/MySQL/browser runtime must be tested
+on the user's XAMPP before use. Not production-ready or certified.
